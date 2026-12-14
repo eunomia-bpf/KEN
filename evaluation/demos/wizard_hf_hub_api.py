@@ -1,6 +1,6 @@
-from langchain.llms import HuggingFaceHub
-from langchain.prompts import PromptTemplate
-from langchain.chains import LLMChain
+from langchain_community.llms import HuggingFaceHub
+from langchain_core.prompts import PromptTemplate
+from langchain_classic.chains import LLMChain
 
 question = """
 Write a bpftrace program that traces or profile the following user request:
@@ -81,4 +81,4 @@ repo_id = "WizardLM/WizardLM-13B-V1.2"
 llm = HuggingFaceHub(
     repo_id=repo_id, model_kwargs={"temperature": 0.5, "max_length":200}
 )
-print(llm.predict(question))
+print(llm.invoke(question))

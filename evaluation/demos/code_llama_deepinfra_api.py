@@ -1,7 +1,7 @@
 import os
-from langchain.llms import DeepInfra
-from langchain.prompts import PromptTemplate
-from langchain.chains import LLMChain
+from langchain_community.llms import DeepInfra
+from langchain_core.prompts import PromptTemplate
+from langchain_classic.chains import LLMChain
 import re
 
 def extract_code_blocks(text: str) -> str:

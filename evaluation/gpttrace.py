@@ -1,4 +1,4 @@
-from langchain.tools import StructuredTool
+from langchain_core.tools import StructuredTool
 import subprocess
 import json
 import unittest
@@ -8,18 +8,19 @@ from typing import List, TypedDict
 from typing import Optional
 
 import os
-from langchain.document_loaders import JSONLoader
-from langchain.vectorstores import FAISS
-from langchain.embeddings.openai import OpenAIEmbeddings
-from langchain.agents import Tool
-from langchain.agents import AgentType
-from langchain.memory import ConversationBufferMemory
-from langchain.chat_models import ChatOpenAI
-from langchain.utilities import SerpAPIWrapper
-from langchain.agents import initialize_agent
-from langchain import LLMMathChain, OpenAI
-from langchain.callbacks.base import BaseCallbackHandler
-from langchain.llms import CTransformers
+from langchain_community.document_loaders import JSONLoader
+from langchain_community.vectorstores import FAISS
+from langchain_openai import OpenAIEmbeddings
+from langchain_classic.agents import Tool
+from langchain_classic.agents import AgentType
+from langchain_classic.memory import ConversationBufferMemory
+from langchain_openai import ChatOpenAI
+from langchain_community.utilities import SerpAPIWrapper
+from langchain_classic.agents import initialize_agent
+from langchain_classic.chains import LLMMathChain
+from langchain_openai import OpenAI
+from langchain_core.callbacks import BaseCallbackHandler
+from langchain_community.llms import CTransformers
 
 
 class MyCustomHandler(BaseCallbackHandler):
@@ -150,7 +151,11 @@ def get_top_n_example_from_libbpf_vec_db(query: str, n: int = 2) -> str:
     else:
         # Load an existing FAISS vector store
         db = FAISS.load_local(
-            "./data_save_libbpf", index_name="vector_db", embeddings=embeddings
+            "./data_save_libbpf",
+            index_name="vector_db",
+            embeddings=embeddings,
+            # this index is the one save_local() wrote from this repository's dataset
+            allow_dangerous_deserialization=True,
         )
 
     results = db.search(query, search_type="similarity")
@@ -176,7 +181,11 @@ def get_top_n_example_from_bpftrace_vec_db(query: str, n: int = 2) -> str:
     else:
         # Load an existing FAISS vector store
         db = FAISS.load_local(
-            "./data_save", index_name="vector_db", embeddings=embeddings
+            "./data_save",
+            index_name="vector_db",
+            embeddings=embeddings,
+            # this index is the one save_local() wrote from this repository's dataset
+            allow_dangerous_deserialization=True,
         )
 
     results = db.search(query, search_type="similarity")

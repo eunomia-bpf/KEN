@@ -1,21 +1,22 @@
 import json
+import os
 import re
 from typing import Callable, Optional
 import time
 import gpttrace
 import smtdriver
 import requests
-from langchain.chains import LLMChain
-from langchain.chains.openai_functions import create_openai_fn_chain
-from langchain.chat_models import ChatOpenAI
-from langchain.llms import DeepInfra, HuggingFaceHub
-from langchain.prompts import (
+from langchain_classic.chains import LLMChain
+from langchain_classic.chains.openai_functions import create_openai_fn_chain
+from langchain_openai import ChatOpenAI
+from langchain_community.llms import DeepInfra, HuggingFaceHub
+from langchain_core.prompts import (
     ChatPromptTemplate,
     HumanMessagePromptTemplate,
     PromptTemplate,
 )
-from langchain.prompts.chat import ChatPromptTemplate, HumanMessagePromptTemplate
-from langchain.schema import HumanMessage, SystemMessage
+from langchain_core.prompts import ChatPromptTemplate, HumanMessagePromptTemplate
+from langchain_core.messages import HumanMessage, SystemMessage
 import unittest
 # from transformers import pipeline
 
@@ -32,7 +33,7 @@ local_code_llama = True
 
 API_URL = "https://vbvhusef1oe4a22d.us-east-1.aws.endpoints.huggingface.cloud"
 headers = {
-    "Authorization": "Bearer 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",
+    "Authorization": f"Bearer {os.environ.get('HUGGINGFACEHUB_API_TOKEN', '')}",
     "Content-Type": "application/json"
 }
 
@@ -81,7 +82,7 @@ def bpftrace_get_hooks(regex: str) -> str:
 
 def ask_gpt_for_question(input: str, model_name: str) -> str:
     llm = ChatOpenAI(model=model_name, temperature=0)
-    return llm.predict(input)
+    return llm.invoke(input).content
 
 
 def run_gpt_for_bpftrace_hooks(input: str, model_name: str) -> str:
@@ -406,7 +407,7 @@ def ask_code_llama(question: str, sys_prompt: str) -> str:
 
     print("\n\n[ask code llama] prompt: ", template)
     print(len(template))
-    res = llm.predict(template)
+    res = llm.invoke(template)
     print("\n\n[ask code llama] res: ", res, "\n\n")
     return res
 
