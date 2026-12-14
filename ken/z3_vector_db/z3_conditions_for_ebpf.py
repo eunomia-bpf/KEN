@@ -2,17 +2,17 @@ import json
 import os
 import re
 import time
-from langchain.chains.conversation.memory import ConversationBufferMemory
-from langchain.chat_models import ChatOpenAI
-from langchain.chains import ConversationChain
-from langchain.chains.openai_functions import create_openai_fn_chain
-from langchain.prompts import (
+from langchain_classic.memory import ConversationBufferMemory
+from langchain_openai import ChatOpenAI
+from langchain_classic.chains import ConversationChain
+from langchain_classic.chains.openai_functions import create_openai_fn_chain
+from langchain_core.prompts import (
     ChatPromptTemplate,
     HumanMessagePromptTemplate,
     PromptTemplate,
 )
-from langchain.chains import LLMChain
-from langchain.llms import DeepInfra, HuggingFaceHub
+from langchain_classic.chains import LLMChain
+from langchain_community.llms import DeepInfra, HuggingFaceHub
 
 message_prompt = HumanMessagePromptTemplate(
     prompt=PromptTemplate(

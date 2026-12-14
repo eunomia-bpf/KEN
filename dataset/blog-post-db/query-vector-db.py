@@ -1,6 +1,6 @@
-from langchain.document_loaders import JSONLoader
-from langchain.vectorstores import FAISS
-from langchain.embeddings.openai import OpenAIEmbeddings
+from langchain_community.document_loaders import JSONLoader
+from langchain_community.vectorstores import FAISS
+from langchain_openai import OpenAIEmbeddings
 import os
 
 # Define the file loader for JSON documents
@@ -23,7 +23,13 @@ if not (os.path.exists("./data/vector_db.faiss") and os.path.exists("./data/vect
     db.save_local("./data", index_name="vector_db")
 else:
     # Load an existing FAISS vector store
-    db = FAISS.load_local("./data", index_name="vector_db", embeddings=embeddings)
+    # this index is the one save_local() wrote from this repository's dataset
+    db = FAISS.load_local(
+        "./data",
+        index_name="vector_db",
+        embeddings=embeddings,
+        allow_dangerous_deserialization=True,
+    )
 
 # Prompt the user for input
 user_query = input("Enter your query: ")

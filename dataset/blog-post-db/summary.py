@@ -1,8 +1,8 @@
 import json
 import os
-from langchain.chains.conversation.memory import ConversationBufferMemory
-from langchain.chat_models import ChatOpenAI
-from langchain.chains import ConversationChain
+from langchain_classic.memory import ConversationBufferMemory
+from langchain_openai import ChatOpenAI
+from langchain_classic.chains import ConversationChain
 
 
 def generate_article_summaries():

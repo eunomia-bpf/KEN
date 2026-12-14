@@ -3,11 +3,11 @@ import os
 import json
 import glob
 import time
-openai.api_key = os.getenv("OPENAI_API_KEY")
+client = openai.OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
 
 
 def get_bpf_summary(bpf_code):
-    response = openai.ChatCompletion.create(
+    response = client.chat.completions.create(
         model="gpt-3.5-turbo",
         messages=[
             {"role": "system", "content": "You are a helpful assistant."},
@@ -29,7 +29,7 @@ start with action-oriented phrases such as 'Write a BPF code that...'
         max_tokens=1500
     )
 
-    output = response.choices[0].message['content']
+    output = response.choices[0].message.content
     return output
 
 

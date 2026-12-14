@@ -3,8 +3,8 @@ import os
 from flask import Flask, jsonify, request, Response
 from flask_cors import CORS
 from gpttrace import simple_examples, get_top_n_example_from_bpftrace_vec_db
-from langchain.chat_models import ChatOpenAI
-from langchain.llms import CTransformers
+from langchain_openai import ChatOpenAI
+from langchain_community.llms import CTransformers
 from chain import run_gpt_for_bpftrace_progs, run_code_llama_for_prog, run_gpt_for_libbpf_progs
 
 app = Flask(__name__)

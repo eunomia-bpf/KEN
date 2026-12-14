@@ -28,6 +28,6 @@ setuptools.setup(
     install_requires=parse_requirements("requirements.txt"),
     url="https://github.com/eunomia-bpf/KENL",
     license="https://opensource.org/license/mit/",
-    python_requires=">=3.8",
+    python_requires=">=3.11",
     zip_safe=False
 )
