@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Check Python syntax and core solver dependency
+        run: |
+          python3 -m pip install --upgrade pip z3-solver
+          python3 - <<'PY'
+          import pathlib, py_compile, z3
+          s = z3.Solver()
+          x = z3.Int("x")
+          s.add(x > 0, x < 2)
+          assert s.check() == z3.sat
+          count = 0
+          for root in ["ken", "evaluation"]:
+              for pyf in pathlib.Path(root).rglob("*.py"):
+                  py_compile.compile(str(pyf), doraise=True)
+                  count += 1
+          py_compile.compile("setup.py", doraise=True)
+          print(f"Verified z3 and compiled {count + 1} Python files")
+          PY
