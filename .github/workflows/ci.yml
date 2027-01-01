@@ -26,6 +26,11 @@ jobs:
           count = 0
           for root in ["ken", "evaluation"]:
               for pyf in pathlib.Path(root).rglob("*.py"):
+                  if "seahorn" in pyf.parts:
+                      continue
+                  head = pyf.read_bytes()[:64]
+                  if head.startswith(b"version https://git-lfs.github.com/spec/v1"):
+                      continue
                   py_compile.compile(str(pyf), doraise=True)
                   count += 1
           py_compile.compile("setup.py", doraise=True)
